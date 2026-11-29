@@ -1,6 +1,6 @@
 {
-  "name": "InkSight - Tattoo Gallery & Tag Extractor",
-  "description": "A professional tattoo photo gallery and intelligent tag extractor powered by Gemini, featuring Postgres storage and multi-attribute filtering.",
+  "name": "InkSight - Mobile Tattoo Archive",
+  "description": "A mobile-first Expo app for browsing tattoo photography and adding Gemini-tagged artwork to a searchable archive.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

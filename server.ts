@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import multer from 'multer';
 import dotenv from 'dotenv';
-import { createServer as createViteServer } from 'vite';
 import {
   getAllPhotos,
   getUniqueFilters,
@@ -17,7 +16,28 @@ import { extractTattooTags } from './src/services/tagExtractor.ts';
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
+
+const allowedOrigins = new Set([
+  'http://localhost:8081',
+  'http://127.0.0.1:8081',
+  ...String(process.env.CORS_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+]);
+
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  if (origin) {
+    if (!allowedOrigins.has(origin)) {
+      return res.status(403).json({ error: `Web origin is not allowed: ${origin}` });
+    }
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', req.get('Access-Control-Request-Headers') || 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 
 // Body parsers
 app.use(express.json({ limit: '50mb' }));
@@ -224,30 +244,13 @@ app.post('/api/upload-base64', async (req, res) => {
   }
 });
 
-async function startServer() {
-  // Ensure database initialized
-  await getDb();
-
-  const isProduction = process.env.NODE_ENV === 'production';
-  if (!isProduction) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
-      appType: 'spa',
+getDb()
+  .then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`InkSight API listening on http://0.0.0.0:${PORT}`);
     });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
-  }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  })
+  .catch((err) => {
+    console.error('API startup error:', err);
+    process.exitCode = 1;
   });
-}
-
-startServer().catch((err) => {
-  console.error('Server startup error:', err);
-});

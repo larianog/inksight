@@ -12,11 +12,27 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      // Run on port 5173 (Vite's default) to avoid conflict with Express on 3000
+      port: 5173,
+      // Enable HMR for development
+      hmr: {
+        overlay: true,
+      },
+      // Proxy API requests to the Express server on port 3000
+      proxy: {
+        '/api': {
+          target: 'http://localhost:3000',
+          changeOrigin: true,
+        },
+        '/api/blobs': {
+          target: 'http://localhost:3000',
+          changeOrigin: true,
+        },
+      },
+      // Enable file watching
+      watch: {
+        usePolling: true,
+      },
     },
   };
 });

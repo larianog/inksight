@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "InkSight",
+    "slug": "inksight-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "web": {
+      "bundler": "metro"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.inksight.mobile"
+    },
+    "android": {
+      "package": "com.inksight.mobile"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "InkSight uses your photo library so you can add tattoo artwork to your archive.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
