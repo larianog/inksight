@@ -1,6 +1,6 @@
 {
-  "name": "InkSight - Mobile Tattoo Archive",
-  "description": "A mobile-first Expo app for browsing tattoo photography and adding Gemini-tagged artwork to a searchable archive.",
+  "name": "Inksight",
+  "description": "A minimalist tattoo archive for collecting, exploring, and searching tattoo photography.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

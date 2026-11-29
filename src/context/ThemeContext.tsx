@@ -18,7 +18,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
       const saved = localStorage.getItem('inksight-theme');
       if (saved === 'light' || saved === 'dark') return saved;
     }
-    // Default to dark mode for the mystery tattoo theme
+    // Keep the existing dark default when no preference is saved.
     return 'dark';
   });
 

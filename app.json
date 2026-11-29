@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "InkSight",
+    "name": "Inksight",
     "slug": "inksight-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "automatic",
     "web": {
       "bundler": "metro"
     },
@@ -19,7 +19,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "InkSight uses your photo library so you can add tattoo artwork to your archive.",
+          "photosPermission": "Inksight uses your photo library so you can add tattoo artwork to your archive.",
           "microphonePermission": false
         }
       ]
