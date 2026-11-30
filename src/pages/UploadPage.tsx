@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle, ArrowRight, CheckCircle2, Clipboard, Hash, ImagePlus,
   LoaderCircle, RotateCcw, Trash2, User,
-} from 'lucide-react';
+} from '../components/Icons.tsx';
 import { ExtractedResult } from '../types.ts';
 import { strings } from '../strings.ts';
+import { apiUrl } from '../services/apiUrl.ts';
 
 interface UploadPageProps {
   onNavigateToGallery: () => void;
@@ -88,7 +89,7 @@ export const UploadPage: React.FC<UploadPageProps> = ({ onNavigateToGallery }) =
       const formData = new FormData();
       queuedItems.forEach((item) => formData.append('photos', item.file, item.name));
       setCurrentStep(strings.extractingTags);
-      const response = await fetch('/api/upload', { method: 'POST', body: formData });
+      const response = await fetch(apiUrl('/api/upload'), { method: 'POST', body: formData });
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || strings.uploadError);
@@ -164,7 +165,7 @@ export const UploadPage: React.FC<UploadPageProps> = ({ onNavigateToGallery }) =
               {results.map((result, index) => (
                 <article className="result-card" key={`${result.photo.id}-${index}`}>
                   <div className="result-photo-row">
-                    <img src={result.photo.path} alt={result.photo.image_name || strings.untitledPhoto} />
+                    <img src={apiUrl(result.photo.path)} alt={result.photo.image_name || strings.untitledPhoto} />
                     <div className="result-photo-copy">
                       <span className="record-label">{strings.photoNumber(result.photo.id)}</span>
                       <h3>{result.photo.image_name || strings.untitledPhoto}</h3>

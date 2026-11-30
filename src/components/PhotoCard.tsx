@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Eye, Instagram, User } from 'lucide-react';
+import { Eye, Instagram, User } from './Icons.tsx';
 import { Photo } from '../types.ts';
 import { strings } from '../strings.ts';
+import { apiUrl } from '../services/apiUrl.ts';
 
 interface PhotoCardProps {
   photo: Photo;
@@ -23,7 +24,7 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({ photo, onClick }) => {
           <span className="photo-unavailable">{strings.imageUnavailable}</span>
         ) : (
           <img
-            src={photo.path}
+            src={apiUrl(photo.path)}
             alt={imageName}
             loading="lazy"
             onLoad={() => setImageLoaded(true)}

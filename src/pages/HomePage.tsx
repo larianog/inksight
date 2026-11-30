@@ -3,8 +3,9 @@ import { FilterBar } from '../components/FilterBar.tsx';
 import { PhotoCard } from '../components/PhotoCard.tsx';
 import { PhotoDetailModal } from '../components/PhotoDetailModal.tsx';
 import { Photo, FilterOptions, ActiveFilters } from '../types.ts';
-import { Image as ImageIcon, Plus, Search } from 'lucide-react';
+import { ImageIcon, Plus, Search } from '../components/Icons.tsx';
 import { strings } from '../strings.ts';
+import { apiUrl } from '../services/apiUrl.ts';
 
 interface HomePageProps {
   onNavigateToAdd: () => void;
@@ -26,7 +27,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateToAdd }) => {
 
   const fetchFilters = useCallback(async () => {
     try {
-      const res = await fetch('/api/filters');
+      const res = await fetch(apiUrl('/api/filters'));
       if (res.ok) setFilterOptions(await res.json());
     } catch (err) {
       console.error('Error fetching filters from database:', err);
@@ -45,7 +46,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateToAdd }) => {
       activeFilters.color.forEach((value) => params.append('color', value));
       activeFilters.author_name.forEach((value) => params.append('author_name', value));
 
-      const res = await fetch(`/api/photos?${params.toString()}`);
+      const res = await fetch(apiUrl(`/api/photos?${params.toString()}`));
       if (res.ok) setPhotos(await res.json());
     } catch (err) {
       console.error('Error fetching photos from database:', err);

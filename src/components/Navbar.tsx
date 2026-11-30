@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Moon, Plus, Sun } from 'lucide-react';
+import { Compass, Moon, Plus, Sun } from './Icons.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { strings } from '../strings.ts';
 
@@ -18,7 +18,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, photoCo
       <div className="site-header-inner">
         <button className="brand-button" onClick={() => onNavigate('home')} aria-label={strings.galleryTitle}>
           <span className="wordmark">{strings.brand}</span>
-          <span className="brand-caption">{strings.archiveLabel}</span>
           <span className="mobile-brand-caption">{strings.gallery.toLowerCase()}</span>
         </button>
 

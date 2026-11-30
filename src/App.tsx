@@ -9,7 +9,7 @@ function MainApp() {
   const [currentPage, setCurrentPage] = useState<'home' | 'upload'>('home');
 
   useEffect(() => {
-    document.title = `${strings.brand} — ${strings.archiveLabel}`;
+    document.title = `${strings.brand}`;
   }, []);
 
   return (

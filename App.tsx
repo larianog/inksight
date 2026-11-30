@@ -14,6 +14,7 @@ import {
   TextInput,
   View,
   useColorScheme,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
@@ -52,7 +53,10 @@ function imageUrl(path: string) {
 
 function App() {
   const systemScheme = useColorScheme();
+  const { width: viewportWidth } = useWindowDimensions();
   const [theme, setTheme] = useState<ThemeMode>(systemScheme === 'light' ? 'light' : 'dark');
+  const gridColumns = viewportWidth < 640 ? 2 : Math.max(3, Math.floor((viewportWidth - 32) / 220));
+  const titleSize = Math.max(18, Math.min(34, viewportWidth * 0.018));
   const palette = palettes[theme];
   const styles = useMemo(() => createStyles(palette), [palette]);
   const [page, setPage] = useState<Page>('gallery');
@@ -161,6 +165,8 @@ function App() {
               onAdd={openUpload}
               theme={theme}
               onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+              gridColumns={gridColumns}
+              titleSize={titleSize}
               palette={palette}
               styles={styles}
             />
@@ -192,7 +198,7 @@ function GalleryScreen(props: {
   photos: Photo[]; search: string; onSearch: (value: string) => void;
   loading: boolean; refreshing: boolean; error: string; onOpenPhoto: (photo: Photo) => void;
   onRefresh: () => void; onRetry: () => void; onAdd: () => void; theme: ThemeMode;
-  onToggleTheme: () => void;
+  onToggleTheme: () => void; gridColumns: number; titleSize: number;
 } & ScreenProps) {
   const emptyTitle = props.error ? strings.archiveOutOfReach : props.search ? strings.noSearchResults : strings.startCollection;
   const emptyCopy = props.error ? props.error : props.search ? strings.noResultsHint : strings.startCollectionHint;
@@ -200,7 +206,7 @@ function GalleryScreen(props: {
   return (
     <View style={props.styles.galleryScreen}>
       <View style={props.styles.header}>
-        <Text style={props.styles.galleryTitle}>{strings.galleryTitle}</Text>
+        <Text style={[props.styles.galleryTitle, { fontSize: props.titleSize }]}>{strings.galleryTitle}</Text>
         <Pressable onPress={props.onToggleTheme} style={props.styles.themeButton} accessibilityLabel={strings.ariaToggleTheme(props.theme === 'dark' ? 'light' : 'dark')}>
           <Text style={props.styles.themeButtonText}>{props.theme === 'dark' ? '◐' : '◑'}</Text>
         </Pressable>
@@ -224,7 +230,12 @@ function GalleryScreen(props: {
         ) : props.photos.length ? (
           <View style={props.styles.galleryGrid}>
             {props.photos.map((photo) => (
-              <Pressable key={photo.id} onPress={() => props.onOpenPhoto(photo)} style={props.styles.photoTile} accessibilityLabel={photo.image_name || strings.untitledPhoto}>
+              <Pressable
+                key={photo.id}
+                onPress={() => props.onOpenPhoto(photo)}
+                style={[props.styles.photoTile, { width: `${100 / props.gridColumns}%` }]}
+                accessibilityLabel={photo.image_name || strings.untitledPhoto}
+              >
                 <Image source={{ uri: imageUrl(photo.path) }} style={props.styles.photoImage} resizeMode="cover" />
               </Pressable>
             ))}

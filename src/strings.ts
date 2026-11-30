@@ -1,7 +1,6 @@
 export const strings = {
   brand: 'Inksight',
   galleryTitle: 'Inksight gallery',
-  archiveLabel: 'Tattoo archive',
   gallery: 'Gallery',
   addPhoto: 'Add photo',
   light: 'Light',

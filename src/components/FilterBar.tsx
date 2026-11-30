@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Check, ChevronDown, Filter, Plus, RotateCcw, Sparkles, X } from 'lucide-react';
+import { Check, ChevronDown, Filter, Plus, RotateCcw, Sparkles, X } from './Icons.tsx';
 import { FilterOptions, ActiveFilters } from '../types.ts';
 import { strings } from '../strings.ts';
 

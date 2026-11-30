@@ -1,7 +1,8 @@
 import React from 'react';
-import { Database, ExternalLink, Hash, Instagram, Sparkles, User, X } from 'lucide-react';
+import { Database, ExternalLink, Hash, Instagram, Sparkles, User, X } from './Icons.tsx';
 import { Photo } from '../types.ts';
 import { strings } from '../strings.ts';
+import { apiUrl } from '../services/apiUrl.ts';
 
 interface PhotoDetailModalProps {
   photo: Photo | null;
@@ -26,7 +27,7 @@ export const PhotoDetailModal: React.FC<PhotoDetailModalProps> = ({ photo, onClo
       <section className="photo-modal" onClick={(event) => event.stopPropagation()} aria-label={photo.image_name || strings.untitledPhoto}>
         <button className="modal-close" onClick={onClose} aria-label={strings.ariaClose}><X aria-hidden="true" /></button>
         <div className="modal-image-wrap">
-          <img src={photo.path} alt={photo.image_name || strings.untitledPhoto} />
+          <img src={apiUrl(photo.path)} alt={photo.image_name || strings.untitledPhoto} />
         </div>
         <div className="modal-content">
           <div className="modal-topline">
@@ -73,7 +74,7 @@ export const PhotoDetailModal: React.FC<PhotoDetailModalProps> = ({ photo, onClo
 
           <div className="modal-footer">
             <span className="source-path">{strings.blobLabel} {photo.path}</span>
-            <a href={photo.path} target="_blank" rel="noopener noreferrer">{strings.viewSource}<ExternalLink aria-hidden="true" /></a>
+            <a href={apiUrl(photo.path)} target="_blank" rel="noopener noreferrer">{strings.viewSource}<ExternalLink aria-hidden="true" /></a>
           </div>
         </div>
       </section>

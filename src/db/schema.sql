@@ -5,7 +5,7 @@
 CREATE OR REPLACE FUNCTION create_photos_table()
 RETURNS void AS $$
 BEGIN
-    CREATE TABLE IF NOT EXISTS "Photos" (
+    CREATE TABLE IF NOT EXISTS "photos" (
         id SERIAL PRIMARY KEY,
         path VARCHAR(2048) NOT NULL,
         image_name VARCHAR(255),
