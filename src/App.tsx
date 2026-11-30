@@ -14,7 +14,7 @@ function MainApp() {
 
   return (
     <div className="app-shell">
-      <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
+      <Navbar onNavigateToHome={() => setCurrentPage('home')} />
       <div className="app-content">
         {currentPage === 'home' ? (
           <HomePage onNavigateToAdd={() => setCurrentPage('upload')} />

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Check, ChevronDown, Filter, Plus, RotateCcw, Sparkles, X } from './Icons.tsx';
+import { Check, ChevronDown, Filter, Plus, RotateCcw, Search, Sparkles, X } from './Icons.tsx';
 import { FilterOptions, ActiveFilters } from '../types.ts';
 import { strings } from '../strings.ts';
 
@@ -12,11 +12,13 @@ interface FilterBarProps {
   onClearFilters: () => void;
   onNavigateToAdd: () => void;
   totalResults: number;
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
 }
 
 export const FilterBar: React.FC<FilterBarProps> = ({
   filterOptions, activeFilters, onFilterToggle, onSelectAllCategory,
-  onClearCategory, onClearFilters, onNavigateToAdd, totalResults,
+  onClearCategory, onClearFilters, onNavigateToAdd, totalResults, searchQuery, onSearchChange,
 }) => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -91,6 +93,16 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   return (
     <section className="filter-bar" ref={containerRef} aria-label={strings.filters}>
       <div className="filter-bar-main">
+        <label className="search-field desktop-search">
+          <Search aria-hidden="true" />
+          <input
+            type="search"
+            aria-label={strings.ariaSearch}
+            placeholder={strings.searchPlaceholder}
+            value={searchQuery}
+            onChange={(event) => onSearchChange(event.target.value)}
+          />
+        </label>
         <div className="filter-group">
           <span className="filter-heading"><Filter aria-hidden="true" />{strings.filters}</span>
           {renderDropdown(strings.subject, 'subject', filterOptions.subjects)}

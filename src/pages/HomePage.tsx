@@ -97,23 +97,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateToAdd }) => {
         onClearFilters={handleClearFilters}
         onNavigateToAdd={onNavigateToAdd}
         totalResults={filteredPhotos.length}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
       />
 
       <main className="gallery-main">
-        <div className="gallery-tools">
-          <h1 className="gallery-heading">{strings.galleryTitle}</h1>
-          <label className="search-field desktop-search">
-            <Search aria-hidden="true" />
-            <input
-              type="search"
-              aria-label={strings.ariaSearch}
-              placeholder={strings.searchPlaceholder}
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-            />
-          </label>
-        </div>
-
         {isLoading ? (
           <div className="photo-grid" aria-label={strings.loadingGallery}>
             {Array.from({ length: 8 }).map((_, index) => <div className="loading-card" key={index} />)}
